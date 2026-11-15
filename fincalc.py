@@ -86,8 +86,11 @@ if __name__ == "__main__":
     print(f"Valor Futuro acumulado (R$ 500/mês a 1% por 3 meses): R$ {vf:.2f}")
 
 
-# Implementação de features de cálculo de Lucro Líquido e Margem e Rendimento Real Ajustado - Júlia Suriani
-def calcular_margem_liquida(receita_total: float, custos_totais: float, impostos_despesas: float = 0.0) -> float:
+# Implementação de features de cálculo de Lucro Líquido e Margem e
+# Rendimento Real Ajustado - Júlia Suriani
+def calcular_margem_liquida(
+    receita_total: float, custos_totais: float, impostos_despesas: float = 0.0
+) -> float:
     """Calcula a margem de lucro líquida percentual de uma operação."""
     if receita_total <= 0:
         raise ValueError("A receita total não pode ser zero ou negativa.")
@@ -98,7 +101,9 @@ def calcular_margem_liquida(receita_total: float, custos_totais: float, impostos
     return (lucro / receita_total) * 100
 
 
-def calcular_lucro_liquido(receita_total: float, custos_totais: float, impostos_despesas: float = 0.0):
+def calcular_lucro_liquido(
+    receita_total: float, custos_totais: float, impostos_despesas: float = 0.0
+):
     """Mantido para compatibilidade com o teste base (retorna tupla)."""
     if receita_total < 0:  # <--- Mude de <= para <
         raise ValueError("A receita total não pode ser negativa.")
@@ -106,8 +111,11 @@ def calcular_lucro_liquido(receita_total: float, custos_totais: float, impostos_
         raise ValueError("Os custos totais não podem ser negativos.")
 
     lucro_liquido = receita_total - custos_totais - impostos_despesas
-    # Se a receita for 0, o Python vai lidar com a divisão por zero ou retornar 0 conforme o teste espera
-    margem_operacional = (lucro_liquido / receita_total) * 100 if receita_total > 0 else 0.0
+    # Se a receita for 0, o Python vai lidar com a divisão por zero
+    # ou retornar 0 conforme o teste espera
+    margem_operacional = (
+        (lucro_liquido / receita_total) * 100 if receita_total > 0 else 0.0
+    )
     return lucro_liquido, margem_operacional
 
 
@@ -137,7 +145,9 @@ if __name__ == "__main__":
 
 
 # Implementação da Feature Cálculo de Amortização Price - Func 03 (Luca)
-def calcular_parcela_price(valor_emprestimo: float, taxa_mensal: float, meses: int) -> float:
+def calcular_parcela_price(
+    valor_emprestimo: float, taxa_mensal: float, meses: int
+) -> float:
     """Calcula o valor da parcela fixa em um financiamento pela Tabela Price."""
     if valor_emprestimo < 0:
         raise ValueError("O empréstimo não pode ser negativo.")
@@ -150,8 +160,11 @@ def calcular_parcela_price(valor_emprestimo: float, taxa_mensal: float, meses: i
     denominador = ((1 + i) ** meses) - 1
     return valor_emprestimo * (numerador / denominador)
 
+
 # Implementação da Feature Cálculo de Depreciação Linear - Func 05 (Luca)
-def calcular_depreciacao_linear(valor_inicial: float, valor_residual: float, vida_util_anos: int) -> float:
+def calcular_depreciacao_linear(
+    valor_inicial: float, valor_residual: float, vida_util_anos: int
+) -> float:
     """Calcula o valor de depreciação anual de um ativo corporativo."""
     if vida_util_anos <= 0:
         raise ValueError("A vida útil não pode ser zero ou negativa.")
